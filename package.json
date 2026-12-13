@@ -1,0 +1,12 @@
+{
+  "name": "blacktop-knuckles",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "test": "node --test tests/unit/*.test.js",
+    "test:vr": "python3 tests/emulated_quest.py"
+  },
+  "devDependencies": { "iwer": "2.9.2", "three": "0.169.0" }
+}

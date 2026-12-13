@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Blacktop Knuckles</title>
+<meta name="description" content="A physics-driven VR boxing game for Meta Quest, played in the browser.">
+<style>
+  html, body { margin: 0; height: 100%; background: #0e0d0f; color: #f0e4cf; font: 15px/1.45 system-ui, sans-serif; overflow: hidden; }
+  #stage { position: fixed; inset: 0; touch-action: none; }
+  #stage canvas { display: block; }
+  #overlay { position: fixed; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 18px 16px calc(18px + env(safe-area-inset-bottom)); background: linear-gradient(transparent, rgba(0,0,0,.88)); text-align: center; pointer-events: none; }
+  #overlay > * { pointer-events: auto; }
+  button { font: 900 22px Impact, "Arial Black", sans-serif; letter-spacing: .06em; padding: 14px 44px; border: 0; border-radius: 10px; background: #b3151c; color: #fff; cursor: pointer; }
+  button:disabled { background: #3a373b; color: #b9b2a6; cursor: default; }
+  button:focus-visible { outline: 3px solid #f2c14e; outline-offset: 2px; }
+  p { margin: 0; max-width: 62ch; }
+  small { color: #b9b2a6; }
+  .playing #overlay { display: none; }
+</style>
+<script type="importmap">{ "imports": { "three": "./vendor/three/three.module.min.js", "three/addons/": "./vendor/three/addons/" } }</script>
+</head>
+<body>
+<div id="stage"></div>
+<div id="overlay">
+  <button id="enter" disabled>Loading…</button>
+  <p id="status">Loading the fighter…</p>
+  <small>Trigger: select and point · Grip: clench · Left stick: move · Right stick: turn · B / Y: pause</small>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
